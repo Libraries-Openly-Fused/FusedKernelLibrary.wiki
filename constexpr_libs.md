@@ -45,16 +45,15 @@ In this page we will document how certain things should be implemented in this s
     * In both cases, we have to apply func() to each of the channels of v with s.
     * `func(v, s) { return {func(v.x, s), func(v.y, s), func(v.z, s), func(v.w, s)}; }`.
     * `func(s, v) { return {func(s, v.x), func(s, v.y), func(s, v.z), func(s, v.w)}; }`.
-* Summarized:
-  * func(s), func(s1, s2): are the original functions.
-  * func(scals...): If `scals... = (s1, s2, s3, s4)` then `func(s1, s2, s3, s4) { return func(func(func(s1,s2), s3), s4); }`.
-  * func(v):
-    * If func(s) -> `func(v) { return { func(v.x), func(v.y), func(v.z), func(v.w) } }`.
-    * If func(s1, s2) -> `func(v) { return func(func(func(v.x, v.y), v.z), v.w); }`.
-  * func(v1, v2): `func(v1, v2) { return { func(v1.x, v2.x), func(v1.y, v2.y), func(v1.z, v2.z), func(v1.w, v2.w) }; }`.
-  * func(vecs...): `func(vecs...) { return { func(vecs.x...), func(vecs.y...), func(vecs.z...), func(vecs.w...) }; }`.
-  * func(v, s): `func(v, s) { return {func(v.x, s), func(v.y, s), func(v.z, s), func(v.w, s)}; }`.
-  * func(s, v): `func(s, v) { return {func(s, v.x), func(s, v.y), func(s, v.z), func(s, v.w)}; }`.
+* Summary for func(s):
+  * `func(v) { return { func(v.x), func(v.y), func(v.z), func(v.w) } }`.
+* Summary for func(s1, s2):
+  * If `scals... = (s1, s2, s3, s4)` then `func(s1, s2, s3, s4) { return func(func(func(s1,s2), s3), s4); }`.
+  * `func(v) { return func(func(func(v.x, v.y), v.z), v.w); }`.
+  * `func(v1, v2) { return { func(v1.x, v2.x), func(v1.y, v2.y), func(v1.z, v2.z), func(v1.w, v2.w) }; }`.
+  * `func(vecs...) { return { func(vecs.x...), func(vecs.y...), func(vecs.z...), func(vecs.w...) }; }`.
+  * `func(v, s) { return {func(v.x, s), func(v.y, s), func(v.z, s), func(v.w, s)}; }`.
+  * `func(s, v) { return {func(s, v.x), func(s, v.y), func(s, v.z), func(s, v.w)}; }`.
 # Specific libs
 ## constexpr_vector (under construction)
 In this file we find:

@@ -5,7 +5,7 @@ In this page we will document how certain things should be implemented in this s
 2. constexpr vector type operators
 3. Other functions not available as constexpr (and/or device), that can be needed with certain frequency in Operations and other parts of the FKL.
 
-TODO 
+# General guidelines:
 * In all cases, the functions must be compatible with vector types, in the following way:
   * Nomenclature:
     * VT -> VectorType.

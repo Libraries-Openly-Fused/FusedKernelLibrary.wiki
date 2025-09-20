@@ -7,7 +7,7 @@ In this page we will document how certain things should be implemented in this s
 
 # General guidelines:
 * Functions must have the shape of FunctionName::f() to ensure inlining.
-* They must be static constexpr __host__ __device__ __forciline__ member funtions of an struct.
+* They must be `static constexpr __host__ __device__ __forciline__` member funtions of an struct.
 * The struct must not have any template parameter that can be deduced by the types of the parameters passed to f().
 * In general, this functions must be relatively simple generalistic utility functions. It should not be necessary for the struct to be template.  
 * In all cases, the functions must be compatible with vector types, in the following way:

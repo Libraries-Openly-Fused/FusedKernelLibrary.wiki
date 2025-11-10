@@ -52,6 +52,30 @@ struct InstantiableOperation : public OperationData<Op> {
    // Implementation
 };
 ```
+Additionally, to make things simpler for the final user, we defined a set of special Ops, which allow to perform Horizontal Fusion and to build IOps made of several consecutive Ops, that preserve the shape of the data. These Ops are:
+
+1. BatchRead and BatchWrite: they implement the Horizontal Fusion.
+2. FusedOperation: allows to obtain a single IOp, that internally contains several Ops and the data they require. It is based on OperationTuple, an optimized tuple implementation, that reduces the amount of bytes required in the GPU Kernel parameter space.
+
+#### Read Ops
+
+#### ReadBack Ops
+
+#### IncompleteReadBack Ops
+
+#### Unary Ops
+
+#### Binary Ops
+
+#### Ternary Ops
+
+#### MidWrite Ops
+
+#### Write Ops
+
+#### Batch Ops
+
+#### Fused Ops
 
 ### Data Parallel Patterns
 

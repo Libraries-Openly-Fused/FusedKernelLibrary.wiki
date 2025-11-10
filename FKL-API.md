@@ -40,7 +40,7 @@ Optional aliases that the Ops can contain, depending on their type:
 Aliases that all the Ops must contain:
 * InstanceType: defines the Operation Type
 * OperationDataType: defines the OperationData type for the current Op. `using OperationDataType = OperationData<CurentOp>;`
-* InstantiableType: defines the type that can be used to create an instance of the current Op.
+* InstantiableType: defines the type that can be used to create an IOp instance of the current Op.
 
 Ops are classified into the following types (see [operation_types.h](https://github.com/Libraries-Openly-Fused/FusedKernelLibrary/blob/LTS-C%2B%2B17/include/fused_kernel/core/execution_model/operation_model/operation_types.h)):
 1. ReadType: reads data directly from DRAM. Uses ParamsType and OutputType.
